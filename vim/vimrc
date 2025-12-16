@@ -1,0 +1,54 @@
+
+syntax enable
+set nocompatible
+filetype plugin on
+
+" turn off search highlight
+set nohlsearch
+
+" search in all subfolders for file tab-complete
+set path+=**
+
+" display all matching files when we tab complete
+set wildmenu
+
+set number relativenumber
+
+set autoindent
+set tabstop=4 shiftwidth=4 smarttab expandtab
+
+"set mouse=a
+
+runtime! ftplugin/man.vim
+
+augroup templates
+    autocmd!
+    autocmd BufNewFile *.html 0r ~/.vim/templates/skeleton.html
+augroup END
+
+if &filetype ==# 'html'
+    set tabstop=2 shiftwidth=2
+elseif &filetype ==# 'javascript'
+    set tabstop=2 shiftwidth=2
+endif
+
+" Yes, set C files to C++ syntax cuz no support of C23 in C highlight (yet)
+autocmd BufRead,BufNewFile *.c setf cpp
+
+
+" gl shader language
+
+autocmd BufRead,BufNewFile *.vert setf glsl
+autocmd BufRead,BufNewFile *.tesc setf glsl
+autocmd BufRead,BufNewFile *.tese setf glsl
+autocmd BufRead,BufNewFile *.geom setf glsl
+autocmd BufRead,BufNewFile *.frag setf glsl
+autocmd BufRead,BufNewFile *.comp setf glsl
+
+
+" my x86 assembly syntax
+let g:x86gas_custom_highlight = 1
+autocmd BufRead,BufNewFile *.s setf x86gas
+
+
+
